@@ -1,0 +1,15 @@
+{
+  "name": "coin-in-water-sim",
+  "version": "1.0.0",
+  "description": "3D simulation of a coin falling in water, reproducing the four trajectory regimes (steady, fluttering, chaotic, tumbling) of Heisinger, Newton & Kanso (JFM 742, 2014).",
+  "type": "module",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "test": "node test/regimes.test.js",
+    "analyze": "node scripts/analyze_experiment.js experiment/example_data.csv experiment/output",
+    "analyze:py": "python scripts/analyze_experiment.py experiment/example_data.csv -o experiment/output",
+    "docx": "python scripts/build_docx.py"
+    "slides": "python -m http.server 8001"
+  },
+  "license": "MIT"
+}

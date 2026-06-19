@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coins Falling in Water · 3D Trajectory Simulation</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <!-- Three.js подключается через import map (без npm) -->
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <!-- Левая панель: выбор режима A–D и параметры -->
+      <aside id="panel" class="glass">
+        <header>
+          <h1>Coins falling in water</h1>
+          <p class="sub">
+            3D trajectories after Heisinger, Newton &amp; Kanso (JFM 742, 2014)
+            &amp; the Andersen&ndash;Pesavento&ndash;Wang falling-card model.
+          </p>
+        </header>
+
+        <section class="presets" id="presetButtons"></section>
+
+        <section class="blurb" id="blurb"></section>
+
+        <section class="controls">
+          <div class="row buttons">
+            <button id="playBtn" class="primary">Pause</button>
+            <button id="resetBtn">Reset</button>
+          </div>
+
+          <label class="slider">
+            <span>Playback speed <b id="speedVal">1.0&times;</b></span>
+            <input id="speed" type="range" min="0.1" max="4" step="0.1" value="1" />
+          </label>
+
+          <details>
+            <summary>Physical parameters</summary>
+            <label class="slider">
+              <span>I* (moment of inertia) <b id="istarVal"></b></span>
+              <input id="istar" type="range" min="0.2" max="3.5" step="0.05" />
+            </label>
+            <label class="slider">
+              <span>Re (Reynolds number) <b id="reVal"></b></span>
+              <input id="re" type="range" min="50" max="1500" step="10" />
+            </label>
+            <label class="slider">
+              <span>&beta; (thickness ratio b/a) <b id="betaVal"></b></span>
+              <input id="beta" type="range" min="0.02" max="0.3" step="0.01" />
+            </label>
+            <label class="slider">
+              <span>Drop depth (in coin radii) <b id="depthVal"></b></span>
+              <input id="depth" type="range" min="8" max="40" step="1" />
+            </label>
+            <p class="hint">
+              Changing a slider re-runs the current preset with custom values.
+            </p>
+          </details>
+
+          <label class="checkbox">
+            <input id="showTrail" type="checkbox" checked />
+            <span>Show trajectory trail</span>
+          </label>
+        </section>
+      </aside>
+
+      <!-- Правая панель: телеметрия (глубина, смещение, обороты) -->
+      <aside id="hud" class="glass">
+        <h2 id="hudRegime">&mdash;</h2>
+        <dl>
+          <div><dt>Depth fallen</dt><dd id="hudDepth">0.0 a</dd></div>
+          <div><dt>Lateral offset</dt><dd id="hudOffset">0.0 a</dd></div>
+          <div><dt>Net rotation</dt><dd id="hudRot">0.0 turns</dd></div>
+          <div><dt>Sim time</dt><dd id="hudTime">0.0</dd></div>
+          <div><dt>Face up</dt><dd id="hudFace">heads</dd></div>
+        </dl>
+        <div class="status" id="hudStatus">falling&hellip;</div>
+      </aside>
+
+      <footer id="credit" class="glass">
+        Drag to orbit &middot; scroll to zoom &middot; model: A.&nbsp;Andersen,
+        U.&nbsp;Pesavento &amp; Z.&nbsp;J.&nbsp;Wang, <i>J. Fluid Mech.</i> 541 (2005)
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

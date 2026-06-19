@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Монета в воде — презентация</title>
+  <style>
+    :root {
+      --bg: #050914;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #4ade80;
+      --blue: #60a5fa;
+      --pink: #f472b6;
+      --gold: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
+      font-family: "Segoe UI", system-ui, sans-serif; }
+    .deck { height: 100%; position: relative; }
+    .slide {
+      position: absolute; inset: 0; padding: 48px 64px 80px;
+      display: none; flex-direction: column; justify-content: center;
+      opacity: 0; transition: opacity 0.35s ease;
+    }
+    .slide.active { display: flex; opacity: 1; }
+    h1 { font-size: 2.4rem; margin-bottom: 0.5rem; line-height: 1.2; }
+    h2 { font-size: 1.5rem; color: var(--accent); margin-bottom: 1.2rem; font-weight: 600; }
+    .sub { color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
+    ul { list-style: none; font-size: 1.25rem; line-height: 1.75; }
+    ul li::before { content: "▸ "; color: var(--accent); }
+    table { border-collapse: collapse; font-size: 1rem; margin: 1rem 0; width: 100%; max-width: 900px; }
+    th, td { border: 1px solid rgba(148,163,184,0.25); padding: 10px 14px; text-align: left; }
+    th { background: rgba(56,189,248,0.12); color: var(--accent); }
+    .formula { font-family: "Cambria Math", Georgia, serif; font-size: 1.15rem;
+      background: rgba(15,23,42,0.8); padding: 16px 20px; border-radius: 10px;
+      border-left: 3px solid var(--accent); margin: 1rem 0; line-height: 1.8; }
+    .note { color: var(--muted); font-size: 0.95rem; margin-top: 1.5rem; font-style: italic; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem;
+      font-weight: 600; margin-right: 6px; }
+    .b-steady { background: rgba(74,222,128,0.2); color: var(--green); }
+    .b-flutter { background: rgba(96,165,250,0.2); color: var(--blue); }
+    .b-chaos { background: rgba(244,114,182,0.2); color: var(--pink); }
+    .b-tumble { background: rgba(251,191,36,0.2); color: var(--gold); }
+    .img-row { display: flex; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+    .img-row img { max-height: 200px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.2); }
+    .placeholder { border: 2px dashed rgba(148,163,184,0.35); border-radius: 10px;
+      padding: 24px; color: var(--muted); text-align: center; margin-top: 1rem; max-width: 500px; }
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 56px;
+      background: rgba(15,23,42,0.9); border-top: 1px solid rgba(148,163,184,0.15);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 24px;
+      font-size: 0.9rem; color: var(--muted);
+    }
+    nav button {
+      background: var(--accent); color: #04121c; border: none; padding: 8px 18px;
+      border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
+    }
+    nav button:disabled { opacity: 0.35; cursor: default; }
+    .progress { color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+
+    <!-- 1 -->
+    <section class="slide active">
+      <h1>Движение монеты, падающей на дно сосуда с жидкостью</h1>
+      <p class="sub">[Ваше имя] · [Школа, класс] · Физтех / физбой МФТИ</p>
+      <ul>
+        <li>Теоретическое описание</li>
+        <li>Численная 3D-симуляция</li>
+        <li>Экспериментальное подтверждение</li>
+      </ul>
+      <p class="note">Замените имя и школу. F — полноэкранный режим. ← → — слайды.</p>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide">
+      <h2>Постановка задачи</h2>
+      <ul>
+        <li>Почему траектория похожа на падение осеннего листа?</li>
+        <li>От чего зависит движение: <strong>монета</strong>, <strong>среда</strong>, <strong>сосуд</strong>?</li>
+        <li>Можно ли заранее предсказать точку приземления?</li>
+      </ul>
+      <p class="formula">Методы: теория (JFM 742, 541) + симуляция + видеоэксперимент</p>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide">
+      <h2>Аналогия: монета и лист</h2>
+      <ul>
+        <li>Тонкое плоское тело в жидкости</li>
+        <li>Силы: вес − Архимед − сопротивление + подъёмная F(θ, v, ω)</li>
+        <li>Связь поступательного движения и вращения → сложная траектория</li>
+      </ul>
+      <div class="placeholder">Вставьте фото: лист + монета в воде</div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide">
+      <h2>Безразмерные параметры</h2>
+      <table>
+        <tr><th>Параметр</th><th>Формула</th><th>Физический смысл</th></tr>
+        <tr><td>I*</td><td>(ρ<sub>монеты</sub>/ρ<sub>жидкости</sub>)·(b/a)</td><td>«инерционность» монеты</td></tr>
+        <tr><td>Re</td><td>a·U/ν</td><td>инерция / вязкость</td></tr>
+        <tr><td>β</td><td>b/a</td><td>относительная толщина</td></tr>
+      </table>
+      <p class="note">a — радиус, b — полутолщина, U — скорость падения, ν — вязкость</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide">
+      <h2>Четыре режима движения</h2>
+      <p style="margin-bottom:1rem;font-size:1rem;color:var(--muted)">Heisinger, Newton &amp; Kanso, JFM 742 (2014)</p>
+      <p>
+        <span class="badge b-steady">A Steady</span> почти вертикально, центр &nbsp;
+        <span class="badge b-flutter">B Fluttering</span> порхание, без flip<br><br>
+        <span class="badge b-chaos">C Chaotic</span> нерегулярно, разброс &nbsp;
+        <span class="badge b-tumble">D Tumbling</span> перевороты + дрейф, кольцо
+      </p>
+      <div class="img-row">
+        <img src="../docs/example.png" alt="Tumbling trajectory" />
+      </div>
+      <p class="note">Добавьте скриншоты всех 4 пресетов из симуляции</p>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide">
+      <h2>Теоретическая модель</h2>
+      <p class="formula">
+        Andersen, Pesavento &amp; Wang (JFM 541, 2005)<br>
+        (I*+β²)v̇<sub>x</sub> = … − Γ v<sub>y</sub> − sin θ − F<sub>νx</sub><br>
+        Γ ∝ −v<sub>x</sub>v<sub>y</sub>/|v| + C<sub>R</sub>·ω̇
+      </p>
+      <ul>
+        <li>Квазистационарная модель падающей пластины</li>
+        <li>Численное интегрирование: Рунге–Кутта 4-го порядка</li>
+        <li>Ограничение: 2D, коэффициенты из литературы</li>
+      </ul>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide">
+      <h2>Численная симуляция</h2>
+      <ul>
+        <li>Интерактивная 3D-модель: 4 пресета, ползунки I*, Re, β</li>
+        <li>Fluttering — зигзаг «как лист»; Tumbling — наклонная лесенка каспов</li>
+        <li>Телеметрия: глубина, смещение, число оборотов, орёл/решка</li>
+      </ul>
+      <p class="formula">Демо: ../index.html &nbsp;|&nbsp; python -m http.server 8000</p>
+      <p class="note">На защите: 2 мин — переключить B и D, показать HUD</p>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide">
+      <h2>Эксперимент</h2>
+      <ul>
+        <li>Сосуд: H ≈ 30–50 см, D ≈ 15–25 см, вода</li>
+        <li>Монеты разной толщины: 1 руб., 10 коп., шайба</li>
+        <li>Съёмка сбоку, сетка на дне, ≥ 20 сбросов на монету</li>
+        <li>Измеряем: режим, r (смещение), число переворотов</li>
+      </ul>
+      <div class="placeholder">Вставьте фото установки и кадр из видео</div>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide">
+      <h2>Результаты эксперимента</h2>
+      <table>
+        <tr><th>Монета</th><th>β ≈ b/a</th><th>Режим</th><th>⟨r⟩, см</th></tr>
+        <tr><td>1 рубль</td><td>0.06</td><td>fluttering</td><td>заполните</td></tr>
+        <tr><td>10 копеек</td><td>0.06</td><td>steady</td><td>заполните</td></tr>
+        <tr><td>шайба</td><td>0.14</td><td>tumbling</td><td>заполните</td></tr>
+      </table>
+      <div class="img-row">
+        <img src="../experiment/output/histogram_landing.svg" alt="histogram"
+             onerror="this.style.display='none'" style="max-height:180px;background:#0f172a" />
+        <img src="../experiment/output/regimes_by_coin.svg" alt="regimes"
+             style="max-height:180px;background:#0f172a" />
+      </div>
+      <p class="note">Запустите: node scripts/analyze_experiment.js experiment/my_data.csv experiment/output</p>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide">
+      <h2>Роль сосуда</h2>
+      <ul>
+        <li>D<sub>сосуда</sub> ≫ размах траектории → стенки почти не влияют</li>
+        <li>Узкий сосуд → ограничение дрейфа, отражения</li>
+        <li>Для чистого эксперимента — широкая ёмкость</li>
+      </ul>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide">
+      <h2>Сравнение: теория — симуляция — опыт</h2>
+      <table>
+        <tr><th>Режим</th><th>Теория</th><th>Симуляция</th><th>Опыт</th></tr>
+        <tr><td>Steady</td><td>центр</td><td>A · Steady</td><td>✓</td></tr>
+        <tr><td>Fluttering</td><td>смещение, no flip</td><td>B · Fluttering</td><td>✓</td></tr>
+        <tr><td>Tumbling</td><td>кольцо</td><td>D · Tumbling</td><td>✓</td></tr>
+        <tr><td>Chaotic</td><td>разброс</td><td>C · Chaotic</td><td>качественно</td></tr>
+      </table>
+      <p class="note">Расхождения: 2D-модель, начальные условия, пузырьки, полная 3D-гидродинамика</p>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide">
+      <h2>Выводы</h2>
+      <ul>
+        <li>Движение монеты аналогично падению листа — подъёмная сила и связь v–ω</li>
+        <li>Режим задаётся I* и Re (монета + среда); сосуд важен, если узкий</li>
+        <li>В steady — предсказуемый центр; в сложных режимах — только статистика r</li>
+        <li>Теория, симуляция и эксперимент согласуются качественно</li>
+      </ul>
+      <p class="formula" style="margin-top:1.5rem">Спасибо за внимание! Вопросы?</p>
+    </section>
+  </div>
+
+  <nav>
+    <button id="prev" disabled>← Назад</button>
+    <span class="progress" id="progress">1 / 12</span>
+    <button id="next">Вперёд →</button>
+  </nav>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    let i = 0;
+    const prev = document.getElementById("prev");
+    const next = document.getElementById("next");
+    const progress = document.getElementById("progress");
+
+    function show(n) {
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, j) => s.classList.toggle("active", j === i));
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+      progress.textContent = `${i + 1} / ${slides.length}`;
+    }
+
+    prev.onclick = () => show(i - 1);
+    next.onclick = () => show(i + 1);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); show(i + 1); }
+      if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(i - 1); }
+      if (e.key === "f" || e.key === "F") {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      }
+    });
+  </script>
+</body>
+</html>

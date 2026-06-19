@@ -1,0 +1,13 @@
+drop_id,date,coin_name,mass_g,radius_mm,thickness_mm,rho_coin_kg_m3,fluid,fluid_density_kg_m3,viscosity_mm2_s,tank_diameter_cm,tank_height_cm,drop_height_cm,regime,lateral_offset_cm,flips_count,face_up,notes
+1,2026-06-10,1_ruble,3.25,12.5,1.5,8900,water,1000,1.0,18,40,35,fluttering,3.2,0,heads,side_view_video_01
+2,2026-06-10,1_ruble,3.25,12.5,1.5,8900,water,1000,1.0,18,40,35,fluttering,2.8,0,heads,
+3,2026-06-10,1_ruble,3.25,12.5,1.5,8900,water,1000,1.0,18,40,35,fluttering,4.1,0,heads,
+4,2026-06-10,1_ruble,3.25,12.5,1.5,8900,water,1000,1.0,18,40,35,chaotic,5.5,1,tails,irregular_path
+5,2026-06-10,1_ruble,3.25,12.5,1.5,8900,water,1000,1.0,18,40,35,fluttering,3.0,0,heads,
+6,2026-06-10,10_kopeks,1.85,10.0,1.2,8900,water,1000,1.0,18,40,35,steady,0.4,0,heads,almost_vertical
+7,2026-06-10,10_kopeks,1.85,10.0,1.2,8900,water,1000,1.0,18,40,35,steady,0.6,0,heads,
+8,2026-06-10,10_kopeks,1.85,10.0,1.2,8900,water,1000,1.0,18,40,35,fluttering,1.8,0,heads,
+9,2026-06-10,washer,4.10,11.0,3.0,7800,water,1000,1.0,18,40,35,tumbling,6.8,3,tails,clear_end_over_end
+10,2026-06-10,washer,4.10,11.0,3.0,7800,water,1000,1.0,18,40,35,tumbling,7.2,4,tails,
+11,2026-06-10,washer,4.10,11.0,3.0,7800,water_glycerin,1050,3.0,18,40,35,steady,0.8,0,heads,more_viscous_fluid
+12,2026-06-10,washer,4.10,11.0,3.0,7800,water_glycerin,1050,3.0,18,40,35,steady,1.0,0,heads,

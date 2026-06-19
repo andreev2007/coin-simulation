@@ -1,0 +1,5 @@
+drop_id,date,coin_name,mass_g,radius_mm,thickness_mm,rho_coin_kg_m3,fluid,fluid_density_kg_m3,viscosity_mm2_s,tank_diameter_cm,tank_height_cm,drop_height_cm,regime,lateral_offset_cm,flips_count,face_up,notes
+1,,1_ruble,,,,8900,water,1000,1.0,,,,steady,,0,,
+2,,1_ruble,,,,8900,water,1000,1.0,,,,fluttering,,0,,
+3,,10_kopeks,,,,8900,water,1000,1.0,,,,tumbling,,,,
+4,,washer,,,,7800,water_glycerin,1050,3.0,,,,steady,,0,,
